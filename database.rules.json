@@ -1,0 +1,37 @@
+{
+  "rules": {
+    "world": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('host/uid').val() === auth.uid"
+    },
+    "host": {
+      ".read": "auth != null",
+      ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || now - data.child('t').val() > 20000)"
+    },
+    "cmds": {
+      ".read": "auth != null && root.child('host/uid').val() === auth.uid",
+      "$k": {
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || (!newData.exists() && root.child('host/uid').val() === auth.uid))"
+      }
+    },
+    "presence": {
+      ".read": "auth != null",
+      "$uid": { ".write": "auth != null && auth.uid === $uid" }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "chat": {
+      "$room": {
+        ".read": "auth != null",
+        "$msg": {
+          ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid",
+          ".validate": "newData.child('m').isString() && newData.child('m').val().length <= 200"
+        }
+      }
+    }
+  }
+}
