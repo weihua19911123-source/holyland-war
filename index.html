@@ -1629,7 +1629,7 @@ const ricon=k=>`<svg class="ri" viewBox="0 0 24 24" aria-hidden="true">${RICO[k]
 function nextMilestone(){const d=S.day;const ms=[[CAL.g1,'外關開啟'],[CAL.g2,'內關開啟'],[CAL.g3,'耶路撒冷城門開啟'],[CAL.end,'賽季結算']].find(m=>m[0]>d);return ms?`${ms[1]}倒數 ${ms[0]-d} 天`:'今天結算'}
 function renderHeader(){const pn=S.pn,L=curL(),me=L,inc=lordIncome(L),nat=N[pn],lead=myGens(pn)[0],tr=S.n[pn].r;
  document.getElementById('hdr').innerHTML=`
- <div class="brand">${crest(nat.crest,28,nat.color)}<span>第 ${S.day}/${CAL.end} 天 ${gClock()}</span><small>${SPEEDS.find(x=>x.spd===S.spd)?.n||''}速 · ${STAGES[S.stage].n.split('：')[1]}</small></div>
+ <div class="brand">${crest(nat.crest,28,nat.color)}<span>第 ${S.day}/${CAL.end} 天 ${gClock()}</span><small>${STAGES[S.stage].n.split('：')[1]}</small></div>
  <div class="res">${RES.map(k=>`<span class="chip" title="個人${RN[k]}，每小時 ${inc[k]>=0?'+':''}${(inc[k]/24).toFixed(1)}；國庫 ${fmt(tr[k])}">${ricon(k)}<b>${fmt(me.r[k])}</b><i class="${inc[k]<0?'bad':''}">${inc[k]>=0?'+':''}${(inc[k]/24).toFixed(1)}/時</i></span>`).join('')}</div>
  `;
  const roles=[isRuler(L)?'君主':'',...S.t.filter(st=>st.cm===L.id).map(st=>T[st.i].n+CM_NAME[nat.camp]),...S.t.filter(st=>st.off&&Object.values(st.off).includes(L.id)).map(st=>T[st.i].n+OFFICES.find(o=>st.off[o.k]===L.id).n[nat.camp])].filter(Boolean);
@@ -1846,16 +1846,15 @@ function showMenu(){openModal(`<h2>選單</h2><div class="list" style="margin-to
 /* ================== 開始畫面 ================== */
 let pick=[0],diff=1,np=1;
 function showStart(){const el=document.getElementById('start');el.style.display='block';const saved=ls('hf5-save'),cur=seasonOf(new Date());
- el.innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>聖地王朝</h1><p class="lead">十字軍與新月兩大陣營、八個國家從邊境出發，突破外關與內關，爭奪地圖正中央的耶路撒冷。選一個國家開始第 ${META.season} 賽季的戰役。</p></div>
+ el.innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>聖地王朝</h1><p class="lead">十字軍與新月兩大陣營、八個國家從邊境出發，突破外關與內關，爭奪地圖正中央的耶路撒冷。選一個國家，以領主身分加入第 ${META.season} 賽季。</p></div>
  <div class="muted" style="text-align:end">第 ${META.season} 賽季 · ${TIERS[tierOf(META.pts)][0]} · 戰功 ${META.pts}<br>本季剩 ${cur.days} 天<br><button class="sm" data-act="season" style="margin-top:6px">賽季說明</button></div></div>
  ${META.titles&&META.titles.length?`<div class="banner" style="margin:0 0 10px"><span>♛ 你的稱號：${META.titles.slice(0,6).map(x=>`「${x.t}」<span class="muted">第 ${x.season} 季</span>`).join('、')}${(META.vault||[]).length?`<br>頂級裝備（每局開戰自動放進倉庫）：${META.vault.map(x=>x.n).join('、')}`:''}${META.skin?`<br>城堡外觀：${META.skin==='sultan'?'金頂蘇丹宮':'白金王者堡'} <svg width="64" height="44" viewBox="-95 -104 190 108" style="vertical-align:middle">${castleLv('victor_'+META.skin,1,'#b3261e',4)}</svg> <button class="sm" data-act="skin">${META.skinOn!==false?'改用原本外觀':'使用勝利外觀'}</button>`:''}</span></div>`:''}
- <p class="muted" style="margin:0 0 8px">即時戰略：時間一直在跑，上下線都不影響。你是所選國家的一位領主，駐在國家城池，擁有自己的資源、軍隊、將領和封地；城池建設與科技由同國領主共同投入。速度：${SPEEDS.find(x=>x.spd===(UI.spd||1)).d}。</p>
- <p class="muted" style="margin:0 0 8px">${np>1?`多人同機：依序點選 ${np} 個國家（玩家 1～${np}），其餘國家由電腦操作，大家輪流用同一台裝置。已選 ${pick.length}/${np}。`:'選一個國家，其餘國家由電腦操作。同陣營可以外交與和親，不同陣營無法往來。'}</p>
+ <div class="banner" style="margin:0 0 10px"><span>這是單機預覽：其他領主由電腦扮演，進度不會帶進線上版。</span></div>
+ <p class="muted" style="margin:0 0 8px">時間照真實時間走，1 遊戲日＝真實 1 天，一個賽季約一個月，上下線都不影響。你是所選國家的一位領主，駐在國家城池，擁有自己的資源、軍隊、將領和封地；城池建設與科技由同國領主一起投入。同陣營可以外交與和親，不同陣營無法往來。</p>
  ${CAMPS.map((c,ci)=>`<h2 style="margin:18px 0 8px;font-size:22px;color:${c.color}">${c.n} <span class="muted" style="font-size:14px">${c.sub} · 四國</span></h2><div class="nations">${N.map((n,i)=>n.camp!==ci?'':`<button class="nat ${pick.includes(i)?'on':''}" data-act="pick" data-i="${i}">
-  <div class="hd">${portrait({n:GENS[i][0][0],nat:i,src:i},52)}<div><h3>${n.name}${pick.includes(i)&&np>1?` <span class="tag">玩家 ${pick.indexOf(i)+1}</span>`:''}</h3><span class="muted">${n.people}</span></div><svg width="96" height="62" viewBox="-95 -100 190 104" style="margin-left:auto">${castleLv(n.id,1,n.color,4)}</svg></div><p class="muted" style="margin:0">${CAMPS[n.camp].n} · 君主將領：${GENS[i].map(x=>x[0]).join('、')}</p>
+  <div class="hd">${portrait({n:GENS[i][0][0],nat:i,src:i},52)}<div><h3>${n.name}</h3><span class="muted">${n.people}</span></div><svg width="96" height="62" viewBox="-95 -100 190 104" style="margin-left:auto">${castleLv(n.id,1,n.color,4)}</svg></div><p class="muted" style="margin:0">${CAMPS[n.camp].n} · 君主將領：${GENS[i].map(x=>x[0]).join('、')}</p>
   <p>${n.blurb}</p><p><b>文化</b> ${n.ab.n}：${n.ab.d}</p><p><b>經濟</b> ${n.ec.n}：${n.ec.d}</p><p><b>軍事</b> ${n.mi.n}：${n.mi.d}</p><p><b>專屬兵種</b> ${n.sp.n}：${n.sp.d}</p><p><b>專屬建築</b> ${n.cb.n}：${n.cb.d}</p></button>`).join('')}</div>`).join('')}
- <div class="startbar"><span>速度</span><div class="seg">${SPEEDS.map((x,i)=>`<button class="${(UI.spd||1)===x.spd?'on':''}" data-act="spd" data-i="${x.spd}" title="${x.d}">${x.n}</button>`).join('')}</div><span>玩家</span><div class="seg">${[1,2,3,4].map(k=>`<button class="${k===np?'on':''}" data-act="np" data-i="${k}">${k} 人</button>`).join('')}</div><span>難度</span><div class="seg">${DIFF.map((d,i)=>`<button class="${i===diff?'on':''}" data-act="diff" data-i="${i}">${d.n}</button>`).join('')}</div>
-  <span style="margin-left:auto"></span>${saved&&!saved.over?`<button data-act="cont">繼續上一局（第 ${saved.day} 天）</button>`:''}<button class="pri" data-act="go" ${pick.length===np?'':'disabled'}>${np===1?`以 ${N[pick[0]].name} 開戰`:pick.length===np?`${np} 人開戰`:`還要選 ${np-pick.length} 國`}</button></div></div>`}
+ <div class="startbar"><span class="muted">已選：<b style="color:var(--ink)">${N[pick[0]].name}</b></span><span style="margin-left:auto"></span>${saved&&!saved.over?`<button data-act="cont">繼續上一局（第 ${saved.day} 天）</button>`:''}<button class="pri" data-act="go">加入 ${N[pick[0]].name}</button></div></div>`}
 function begin(){document.getElementById('start').style.display='none';UI.started=true;UI.view='map';if(!MT)MT=setInterval(tick,1000);tick();fit();render();if(UI.sel>=0)requestAnimationFrame(()=>centerOn(UI.sel))}
 
 /* ================== 事件 ================== */
@@ -1872,11 +1871,11 @@ function act(a,b){const pn=S?S.pn:0;
  if(a==='room'){UI.room=b.dataset.k;render();return}
  if(ONLINE&&!IS_HOST&&!HEADLESS&&MUT.has(a)){if(a==='mvgo'){const mv=UI.mv;UI.mv={...mv};sendCmd('mvgo',{});UI.mv=null;closeModal();UI.mode=null;render();toast('命令已送出，部隊整裝出發中')}else{sendCmd(a,{...b.dataset});if(['tech','sk+','skreset','hire','equip','uneq','salv','adv'].includes(a)){closeModal()}toast('命令已送出')}return}
  switch(a){
- case 'pick':{const i=+b.dataset.i;if(np===1)pick=[i];else if(pick.includes(i))pick=pick.filter(x=>x!==i);else if(pick.length<np)pick.push(i);showStart();break}
+ case 'pick':{pick=[+b.dataset.i];showStart();break}
  case 'np':np=+b.dataset.i;pick=pick.slice(0,np);if(!pick.length)pick=[0];showStart();break;
  case 'handok':closeModal();setTimeout(()=>S&&S.inc&&S.inc[S.pn]&&showIncident(),50);{const cap=S.t.find(t=>T[t.i].cap===S.pn&&t.o===S.pn)||S.t.find(t=>t.o===S.pn);if(cap){UI.sel=cap.i;render();centerOn(cap.i)}}break;
  case 'diff':diff=+b.dataset.i;showStart();break;
- case 'go':if(pick.length===np){newGame(pick,diff,UI.spd||1);save();begin()}break;
+ case 'go':newGame([pick[0]],1,1);save();begin();break;
  case 'cont':S=ls('hf5-save');UI.sel=-1;begin();break;
  case 'zin':UI.zoom=Math.min(4,(UI.zoom||1)*1.25);fit();break;
  case 'zout':UI.zoom=Math.max(.6,(UI.zoom||1)/1.25);fit();break;
