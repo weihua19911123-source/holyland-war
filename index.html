@@ -146,7 +146,7 @@ header{background:linear-gradient(180deg,#33271b 0%,#1a130d 100%);border-bottom:
 .chips button{border-radius:999px}
 th{background:linear-gradient(180deg,#3a2d1f,#251c13)}
 #pcard{background:linear-gradient(180deg,#2c2218f0,#17110bf0);border:1px solid #c9952f;box-shadow:0 0 0 1px #000,0 8px 22px #000b}
-.zoom button{border-radius:50%;background:radial-gradient(circle at 50% 35%,#4a3a28,#17110b);border:1px solid #c9952f}
+.zoom>button{border-radius:50%;background:radial-gradient(circle at 50% 35%,#4a3a28,#17110b);border:1px solid #c9952f}
 #start{background:radial-gradient(ellipse at 50% -10%,#5a3f1c 0,#1c140c 55%,#0c0906 100%)}
 #start h1{background:linear-gradient(180deg,#fff4cf 0%,#f2c75c 45%,#9a6514 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 18px #f2c75c55);font-size:clamp(44px,9vw,80px)}
 .nat{border-width:1px;border-radius:14px;transition:transform .1s}
@@ -186,28 +186,28 @@ const RL={f:6,w:6,s:5,fe:4,g:6};
 const CAMPS=[{n:'十字軍陣營',sub:'歐洲諸國',color:'#b3261e'},{n:'伊斯蘭陣營',sub:'阿拉伯、突厥與波斯諸國',color:'#d49a1a'}];
 const N=[
  {id:'valen',camp:0,name:'法蘭西王國',people:'法蘭克人',color:'#b3261e',crest:'sword',blurb:'第七次十字軍由路易九世率領登陸埃及達米埃塔；法蘭克重騎的正面衝鋒令人聞風喪膽。',
-  ab:{n:'騎士衝鋒',d:'本回合所有進攻傷害 +30%'},ec:{n:'封建稅制',d:'首都黃金產量 +50%'},mi:{n:'重騎傳統',d:'騎兵與特殊兵攻擊 +20%'},
+  ab:{n:'騎士衝鋒',d:'當天所有進攻傷害 +30%'},ec:{n:'封建稅制',d:'首都黃金產量 +50%'},mi:{n:'重騎傳統',d:'騎兵與特殊兵攻擊 +20%'},
   cb:{n:'封建莊園',d:'每級 +4 糧食、+3 黃金',p:{f:4,g:3}},sp:{n:'法蘭克騎士',tr:'charge',d:'第一輪衝鋒傷害 ×2'}},
  {id:'white',camp:0,name:'聖殿騎士團',people:'聖殿騎士',color:'#2f6cae',crest:'tower',blurb:'1119 年成立於耶路撒冷的武裝修會，鎮守托爾托薩與薩費塔白堡，並經營橫跨歐洲的匯兌網。',
-  ab:{n:'堅守誓言',d:'到你下回合前，所有領地防禦 +35%'},ec:{n:'聖殿匯兌',d:'每回合獲得金庫 5% 利息（上限 30）'},mi:{n:'石堡之盾',d:'城牆每級防禦 +28%（他國 +20%）'},
+  ab:{n:'堅守誓言',d:'當天所有領地防禦 +35%'},ec:{n:'聖殿匯兌',d:'每天獲得國庫 5% 利息（上限 30）'},mi:{n:'石堡之盾',d:'城牆每級防禦 +28%（他國 +20%）'},
   cb:{n:'騎士團金庫',d:'每級 +5 黃金，利息上限 +10',p:{g:5}},sp:{n:'聖殿騎士',tr:'bulwark',d:'防守時我方承受傷害最多 -30%'}},
  {id:'lianna',camp:0,name:'威尼斯共和國',people:'威尼斯人',color:'#16857c',crest:'anchor',blurb:'海上強權，在提爾與阿卡擁有商業特區，以艦隊運送十字軍並壟斷東方貿易。',
-  ab:{n:'傭兵契約',d:'本回合招募費用 -40%'},ec:{n:'海上貿易',d:'港口領地黃金產量 ×2'},mi:{n:'弩手方陣',d:'遠程兵防守時攻擊 +30%'},
+  ab:{n:'傭兵契約',d:'當天招募費用 -40%'},ec:{n:'海上貿易',d:'港口領地黃金產量 ×2'},mi:{n:'弩手方陣',d:'遠程兵防守時攻擊 +30%'},
   cb:{n:'商館',d:'每級 +5 黃金（港口 +10）',p:{g:5}},sp:{n:'威尼斯海軍弩手',tr:'volley',d:'開戰前每名先射擊造成 4 點傷害'}},
  {id:'nord',camp:0,name:'神聖羅馬帝國',people:'德意志人',color:'#6a3fa0',crest:'axe',blurb:'腓特烈一世率大軍經安納托利亞東征；條頓騎士團在阿卡成立，德意志礦業與步兵聞名。',
-  ab:{n:'帝國徵召',d:'本回合進攻時我方傷亡 -30%'},ec:{n:'森林與礦業',d:'木材與鐵產量 +30%'},mi:{n:'德意志步兵',d:'步兵攻擊 +30%'},
+  ab:{n:'帝國徵召',d:'當天進攻時我方傷亡 -30%'},ec:{n:'森林與礦業',d:'木材與鐵產量 +30%'},mi:{n:'德意志步兵',d:'步兵攻擊 +30%'},
   cb:{n:'礦工行會',d:'每級 +3 鐵、+2 木材',p:{fe:3,w:2}},sp:{n:'條頓騎士',tr:'rage',d:'每多打一輪傷害 +25%'}},
  {id:'golden',camp:1,name:'魯姆蘇丹國',people:'塞爾柱突厥人',color:'#b0306f',crest:'dome',blurb:'以科尼亞為都的塞爾柱政權，沿商路廣建商隊驛站，並以古拉姆職業軍人為骨幹。',
-  ab:{n:'蘇丹詔令',d:'立即再收取一次本回合黃金收入'},ec:{n:'伊克塔制度',d:'每塊領地 +3 黃金'},mi:{n:'古拉姆軍團',d:'所有部隊生命 +20%'},
+  ab:{n:'蘇丹詔令',d:'立即獲得一天份的黃金收入'},ec:{n:'伊克塔制度',d:'每塊領地 +3 黃金'},mi:{n:'古拉姆軍團',d:'所有部隊生命 +20%'},
   cb:{n:'商隊驛站',d:'每級 +4 黃金、+2 石頭',p:{g:4,s:2}},sp:{n:'古拉姆重騎兵',tr:'armor',d:'生命再 +50%'}},
  {id:'hazlan',camp:1,name:'阿尤布王朝',people:'庫德與突厥聯軍',color:'#d49a1a',crest:'crescent',blurb:'薩拉丁建立的王朝，統治埃及與敘利亞，1187 年哈丁之戰後收復耶路撒冷。',
-  ab:{n:'沙漠疾風',d:'所有已行動的部隊可再行動一次'},ec:{n:'尼羅河糧倉',d:'黃金與糧食產量 +15%'},mi:{n:'騎射戰術',d:'遠程兵攻擊 +25%'},
+  ab:{n:'沙漠疾風',d:'國內所有訓練中的部隊立即完成'},ec:{n:'尼羅河糧倉',d:'黃金與糧食產量 +15%'},mi:{n:'騎射戰術',d:'遠程兵攻擊 +25%'},
   cb:{n:'尼羅河水渠',d:'每級 +6 糧食、+2 黃金',p:{f:6,g:2}},sp:{n:'突厥騎射手',tr:'skirmish',d:'不受任何兵種剋制'}},
  {id:'gerhan',camp:1,name:'尼扎里派',people:'尼扎里伊斯瑪儀派',color:'#7b4a26',crest:'peaks',blurb:'以阿拉穆特（意為鷹巢）與麥斯亞夫等山堡為據點，擅長據險而守與奇襲。',
   ab:{n:'山堡集結',d:'首都與城鎮各立即獲得 3 名長槍兵'},ec:{n:'山堡供奉',d:'攻下領地時獲得 25 黃金'},mi:{n:'山地據守',d:'防守時所有部隊 +15%'},
   cb:{n:'山堡糧倉',d:'每級 +3 石頭、+2 鐵',p:{s:3,fe:2}},sp:{n:'菲達伊',tr:'ambush',d:'防守時敵方第一輪傷害最多 -50%'}},
  {id:'maran',camp:1,name:'阿拔斯王朝',people:'阿拉伯人',color:'#3f7f3a',crest:'star',blurb:'定都巴格達的哈里發政權，智慧宮匯聚學者，天文、數學與工藝領先一時。',
-  ab:{n:'智者之策',d:'本回合建築升級費用 -50%'},ec:{n:'學院與工坊',d:'所有建築升級費用 -15%'},mi:{n:'呼羅珊騎兵',d:'騎兵生命 +25%'},
+  ab:{n:'智者之策',d:'當天建築升級費用 -50%'},ec:{n:'學院與工坊',d:'所有建築升級費用 -15%'},mi:{n:'呼羅珊騎兵',d:'騎兵生命 +25%'},
   cb:{n:'智慧宮',d:'每級 +3 黃金、+2 鐵、+2 石頭',p:{g:3,fe:2,s:2}},sp:{n:'呼羅珊精騎',tr:'flank',d:'對遠程與攻城器械傷害再 ×1.5'}}
 ];
 const WHITE=1;
@@ -1656,7 +1656,7 @@ function tok(ti){const t=T[ti],st=S.t[ti],o=st.o,col=o>=0?N[o].color:'#6f6553',t
  const tired=sum(st.tu);
  const badge=t.kind==='city'||t.kind==='pass'||t.kind==='jeru'?`<g transform="translate(38,-2)"><rect x="-15" y="-11" width="30" height="20" rx="5" fill="#1b1712"/><text y="4" text-anchor="middle" font-size="13" font-weight="700" fill="#ffd35a">Lv${t.lv}</text></g>`:'';
  const lock=lk?`<g transform="translate(-40,-2)"><rect x="-12" y="-6" width="24" height="18" rx="3" fill="#1b1712"/><path d="M-6 -6v-5a6 6 0 0112 0v5" stroke="#1b1712" stroke-width="4" fill="none"/><circle cy="3" r="3" fill="#ffd35a"/></g>`:'';
- const bonus=t.bonus&&t.kind==='city'?(t.bonus.merc?`<g transform="translate(-40,-2)" color="#ffd35a"><rect x="-13" y="-13" width="26" height="26" rx="6" fill="#1b1712"/><g transform="translate(-9,-9) scale(.75)">${uico(t.bonus.merc==='hal'?'inf':t.bonus.merc==='xbw'||t.bonus.merc==='fire'?'arc':t.bonus.merc==='hra'?'cav':'spc',24).replace(/<\/?svg[^>]*>/g,'')}</g></g>`:`<g transform="translate(-40,-2)"><circle r="12" fill="${RC[Object.keys(t.bonus.prod)[0]]}" stroke="#1b1712" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${RS[Object.keys(t.bonus.prod)[0]]}</text></g>`):'';
+ const bonus=t.bonus&&t.kind==='city'?(t.bonus.merc?`<g transform="translate(-40,-2)" color="#ffd35a"><rect x="-13" y="-13" width="26" height="26" rx="6" fill="#1b1712"/><g transform="translate(-9,-9) scale(.75)">${uico(t.bonus.merc==='hal'?'inf':t.bonus.merc==='xbw'||t.bonus.merc==='fire'?'arc':t.bonus.merc==='hra'?'cav':'spc',24)}</g></g>`:`<g transform="translate(-40,-2)"><circle r="12" fill="${RC[Object.keys(t.bonus.prod)[0]]}" stroke="#1b1712" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${RS[Object.keys(t.bonus.prod)[0]]}</text></g>`):'';
  return `<g transform="translate(${t.x},${t.y})" data-t="${ti}" style="cursor:pointer">
   <g transform="translate(0,-6)">${castleLv(castleStyle(ti),sc,col,t.kind==='jeru'?5:Math.max(st.b.wall||0,t.kind==='cap'?3:1))}</g>
   <rect x="-32" y="-4" width="64" height="32" rx="8" fill="${col}" stroke="#1b1712" stroke-width="3"/>
@@ -1857,7 +1857,7 @@ function showSeason(fresh){const cur=seasonOf(new Date()),ti=tierOf(META.pts),fd
  openModal(`<h2>第 ${META.season} 賽季：聖城之路</h2>${fresh?`<div class="banner" style="margin-bottom:8px"><span>第 ${fresh.old} 賽季結束，你的段位是「${TIERS[fresh.tier][0]}」。世界已重置，新戰役開局資源 +${fresh.tier*10}%。</span></div>`:''}
  <p>${fd(cur.st)} 到 ${fd(cur.en)}，每個月一季${cur.pre?'（季前預熱中）':''}。本季還剩 <b>${cur.days}</b> 天。本季的最終目標是攻下並守住耶路撒冷。</p>
  <h3 style="margin-top:10px;font-size:17px">賽程</h3><div class="list">${tl.map(([a,b])=>`<div class="item" style="grid-template-columns:auto minmax(0,1fr)"><b style="color:var(--gold)">${a}</b><span>${b}</span></div>`).join('')}</div>
- <p class="muted">每季 1 個月。戰役裡 1 回合 = 1 天，共 28 回合，適合 2～4 位玩家加電腦對手在一個月內打完。</p>
+ <p class="muted">每季約 1 個月：1 遊戲日＝真實 1 天，第 28 天結算。同時最多 50 位玩家在線，空位由電腦領主補上。</p>
  <p>目前段位 <b>${TIERS[ti][0]}</b>，戰功 <b>${META.pts}</b>${META.best?`，本季最佳名次第 ${META.best.place+1}（${N[META.best.nat].name}）`:''}。</p>
  <div class="scroll"><table><tr><th>段位</th><th>戰功</th><th>下季獎勵</th></tr>${TIERS.map((t,i)=>`<tr${i===ti?' style="background:#3b2f1f"':''}><td>${t[0]}</td><td>${t[1]}+</td><td>開局資源 +${i*10}%${i>=4?'、專屬稱號':''}</td></tr>`).join('')}</table></div>
  <h3 style="margin-top:14px;font-size:17px">戰功怎麼來</h3><p class="muted" style="margin:4px 0">攻下資源地每級 +2、城池每級 +5、外關 +15、內關 +30、耶路撒冷 +100；完成任務；戰役結算第 1～7 名 +300／200／120／80／60／50／40。簡單 ×0.7、困難 ×1.5。</p>
